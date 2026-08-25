@@ -114,3 +114,31 @@ def calibrate_hazard_rate(
         return protection - premium
 
     return brentq(pricing_error, 1e-8, 1.0)
+
+def cds_value(
+    contractual_spread: float,
+    maturity: float,
+    hazard_rate: float,
+    risk_free_rate: float,
+    recovery_rate: float,
+    payment_frequency: int = 4,
+) -> float:
+    """Value of a CDS to the protection buyer."""
+
+    premium = premium_leg_pv(
+        contractual_spread,
+        maturity,
+        hazard_rate,
+        risk_free_rate,
+        payment_frequency,
+    )
+
+    protection = protection_leg_pv(
+        maturity,
+        hazard_rate,
+        risk_free_rate,
+        recovery_rate,
+        payment_frequency,
+    )
+
+    return protection - premium
