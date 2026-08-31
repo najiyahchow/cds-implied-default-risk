@@ -21,6 +21,7 @@ def interval_default_probability(
     end_time: float,
     hazard_rate: float,
 ) -> float:
+    """Probability of default between two times."""
     return (
         survival_probability(start_time, hazard_rate)
         - survival_probability(end_time, hazard_rate)
@@ -31,6 +32,7 @@ def discount_factor(
     time: float,
     risk_free_rate: float,
 ) -> float:
+    """Discount factor under a constant continuously compounded rate."""
     return np.exp(-risk_free_rate * time)
 
 def premium_leg_pv(
@@ -85,6 +87,10 @@ def protection_leg_pv(
 
     return pv
 
+
+
+
+
 def calibrate_hazard_rate(
     spread: float,
     maturity: float,
@@ -114,6 +120,9 @@ def calibrate_hazard_rate(
         return protection - premium
 
     return brentq(pricing_error, 1e-8, 1.0)
+
+
+
 
 def cds_value(
     contractual_spread: float,
