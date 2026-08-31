@@ -12,7 +12,7 @@ from src.cds import (
     premium_leg_pv,
     protection_leg_pv,
     calibrate_hazard_rate,
-    cds_value
+    cds_value,
 )
 
 project_root = Path(__file__).resolve().parents[1]

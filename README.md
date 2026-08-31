@@ -43,25 +43,25 @@ default probabilities.
 
 - `notebooks/01_cds_pricing_basics.ipynb` — CDS valuation, hazard-rate
   calibration, recovery sensitivity, and off-market CDS valuation.
-- `notebooks/02_market_credit_spreads.ipynb` — analysis of historical corporate
+- `notebooks/02_market_credit_spread.ipynb` — analysis of historical corporate
   credit spreads and model-based credit-stress scenarios.
 - `src/cds.py` — reusable CDS pricing and calibration functions.
 - `tests/` — tests for the core pricing and calibration functions.
 
 ## Methodology
 
-Under a constant hazard rate \(\lambda\), survival probability is modelled as
+Under a constant hazard rate $\lambda$, survival probability is modelled as
 
-\[
+$$
 S(t)=e^{-\lambda t}.
-\]
+$$
 
 CDS valuation is based on the present values of the premium and protection
 legs. For a par CDS, the hazard rate is calibrated by solving
 
-\[
-PV_{\text{premium}} = PV_{\text{protection}}.
-\]
+$$
+PV_{\mathrm{premium}} = PV_{\mathrm{protection}}.
+$$
 
 The framework is intentionally simplified to isolate the relationship between
 credit spreads, hazard rates, recovery assumptions, and implied default risk.
